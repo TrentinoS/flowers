@@ -87,9 +87,9 @@ document.addEventListener('DOMContentLoaded', () => {
 
   // 3. Audio & Track Logic
   const tracks = {
-    '1': { title: "Satie - Gymnopédie No. 1", url: "https://upload.wikimedia.org/wikipedia/commons/3/3d/Gymnopedie_No._1_%28ISRC_USUAN1100787%29.mp3" },
-    '2': { title: "Chopin - Nocturne (Op. 9 No. 2)", url: "https://upload.wikimedia.org/wikipedia/commons/e/e8/Nocturne_in_E_flat_major%2C_Op._9_no._2.mp3" },
-    '3': { title: "Satie - Gymnopédie No. 3", url: "https://upload.wikimedia.org/wikipedia/commons/e/e0/Gymnopedie_No._3_%28ISRC_USUAN1100785%29.mp3" }
+    '1': { title: "Satie - Gymnopédie No. 1", url: "https://upload.wikimedia.org/wikipedia/commons/2/2a/Gymnopedie_No._1_%28ISRC_USUAN1100787%29.mp3" },
+    '2': { title: "Chopin - Nocturne (Op. 9 No. 2)", url: "https://upload.wikimedia.org/wikipedia/commons/8/82/Nocturne_in_E_flat_major%2C_Op._9_no._2.mp3" },
+    '3': { title: "Satie - Gymnopédie No. 3", url: "https://upload.wikimedia.org/wikipedia/commons/1/18/Gymnopedie_No._3_%28ISRC_USUAN1100785%29.mp3" }
   };
 
   const tryPlayAudio = () => {
