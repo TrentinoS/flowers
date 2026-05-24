@@ -1,0 +1,316 @@
+:root {
+  --primary-color: #ff5e97;
+  --primary-hover: #ff3377;
+  --bg-color-dark: #060212;
+  --bg-color-light: #160a2b;
+  --accent-color: #ffd700;
+  --envelope-bg: #e04a70;
+  --envelope-bg-inner: #a62a4b;
+  --envelope-flap: #e65c80;
+  --envelope-pocket: #f26d91;
+  --paper-color: rgba(255, 255, 255, 0.9);
+  --font-title: 'Playfair Display', Georgia, serif;
+  --font-body: 'Outfit', sans-serif;
+}
+
+*,
+*::after,
+*::before {
+  padding: 0;
+  margin: 0;
+  box-sizing: border-box;
+}
+
+body {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 100vh;
+  background: radial-gradient(ellipse at bottom, var(--bg-color-light) 0%, var(--bg-color-dark) 100%);
+  overflow: hidden;
+  font-family: var(--font-body);
+  perspective: 1200px;
+}
+
+/* Twinkling star sky */
+.night-sky {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 1;
+  pointer-events: none;
+}
+
+.star {
+  position: absolute;
+  background-color: #fff;
+  border-radius: 50%;
+  animation: twinkle linear infinite;
+}
+
+@keyframes twinkle {
+  0%, 100% {
+    opacity: 0.2;
+    transform: scale(0.8);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.2);
+    box-shadow: 0 0 10px rgba(255, 255, 255, 0.8);
+  }
+}
+
+/* Page Layout */
+.container {
+  position: relative;
+  z-index: 10;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  height: 80vh;
+  width: 100%;
+  max-width: 600px;
+  padding: 2rem;
+  text-align: center;
+}
+
+.header {
+  margin-top: 1rem;
+}
+
+.title {
+  font-family: var(--font-title);
+  color: #fff;
+  font-size: 2.2rem;
+  font-weight: 600;
+  text-shadow: 0 0 15px rgba(255, 94, 151, 0.6);
+  min-height: 3.5rem;
+}
+
+.title span {
+  display: inline-block;
+  opacity: 0;
+  transform: translateY(20px);
+  animation: fadeInUp 0.8s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
+}
+
+@keyframes fadeInUp {
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Envelope Container & 3D styling */
+.envelope-wrapper {
+  position: relative;
+  width: 320px;
+  height: 220px;
+  margin: 3rem 0;
+  cursor: pointer;
+  transform-style: preserve-3d;
+  transition: transform 0.5s ease;
+}
+
+.envelope-wrapper:hover {
+  transform: translateY(-8px) rotateX(5deg);
+}
+
+.envelope {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  background-color: var(--envelope-bg-inner);
+  border-radius: 8px;
+  box-shadow: 0 15px 35px rgba(0, 0, 0, 0.5);
+  transform-style: preserve-3d;
+}
+
+/* Envelope Flap */
+.flap {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 0;
+  height: 0;
+  border-left: 160px solid transparent;
+  border-right: 160px solid transparent;
+  border-top: 110px solid var(--envelope-flap);
+  border-bottom: 0px solid transparent;
+  transform-origin: top;
+  z-index: 50;
+  transition: transform 0.4s ease, z-index 0.2s 0.2s;
+  filter: drop-shadow(0 2px 2px rgba(0,0,0,0.15));
+}
+
+/* Envelope Pocket / Front Folds */
+.pocket {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 0;
+  height: 0;
+  border-left: 160px solid var(--envelope-pocket);
+  border-right: 160px solid var(--envelope-pocket);
+  border-bottom: 110px solid var(--envelope-bg);
+  border-top: 110px solid transparent;
+  border-radius: 0 0 8px 8px;
+  z-index: 40;
+}
+
+/* Letter inside */
+.letter {
+  position: absolute;
+  bottom: 10px;
+  left: 15px;
+  width: 290px;
+  height: 180px;
+  background: var(--paper-color);
+  border-radius: 6px;
+  padding: 1.5rem;
+  z-index: 20;
+  transition: transform 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275), z-index 0.1s 0.2s;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.letter-text {
+  text-align: center;
+  color: #333;
+}
+
+.letter-text h2 {
+  font-family: var(--font-title);
+  font-size: 1.25rem;
+  color: var(--envelope-bg-inner);
+  margin-bottom: 0.5rem;
+}
+
+.letter-text p {
+  font-size: 0.85rem;
+  line-height: 1.4;
+  margin-bottom: 0.5rem;
+}
+
+.letter-text .sparkle-hint {
+  font-size: 0.75rem;
+  font-style: italic;
+  font-weight: 600;
+  color: var(--primary-color);
+  animation: pulse 1.5s infinite ease-in-out;
+}
+
+@keyframes pulse {
+  0%, 100% { opacity: 0.6; }
+  50% { opacity: 1; }
+}
+
+/* States when envelope is OPEN */
+.envelope-wrapper.open .flap {
+  transform: rotateX(180deg);
+  z-index: 10;
+}
+
+.envelope-wrapper.open .letter {
+  transform: translateY(-90px);
+  z-index: 45;
+  box-shadow: 0 10px 25px rgba(0,0,0,0.3);
+}
+
+/* Button & Action styling */
+.action-container {
+  margin-bottom: 2rem;
+  min-height: 4rem;
+}
+
+.btn {
+  border: none;
+  padding: 1rem 2rem;
+  border-radius: 3rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  background: #1c1a1c;
+  cursor: pointer;
+  transition: all 450ms cubic-bezier(0.23, 1, 0.32, 1);
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.4);
+}
+
+.btn-text {
+  font-weight: 600;
+  color: #aaa;
+  font-size: 1rem;
+  letter-spacing: 0.5px;
+}
+
+.sparkle-icon {
+  fill: #aaa;
+  transition: all 800ms ease;
+}
+
+.btn:hover {
+  background: linear-gradient(135deg, var(--primary-color), var(--primary-hover));
+  box-shadow: 0 0 30px rgba(255, 94, 151, 0.6),
+              inset 0 1px 0 rgba(255, 255, 255, 0.3),
+              inset 0 -3px 0 rgba(0, 0, 0, 0.15);
+  transform: translateY(-3px);
+}
+
+.btn:hover .btn-text {
+  color: #fff;
+}
+
+.btn:hover .sparkle-icon {
+  fill: #fff;
+  transform: rotate(20deg) scale(1.2);
+}
+
+.btn:active {
+  transform: translateY(-1px);
+}
+
+/* Transition out effect for pages */
+body.fade-out {
+  animation: fadeOutPage 0.8s cubic-bezier(0.25, 0.46, 0.45, 0.94) forwards;
+}
+
+@keyframes fadeOutPage {
+  to {
+    opacity: 0;
+    transform: scale(0.95);
+    filter: blur(10px);
+  }
+}
+
+/* Responsive adjustments */
+@media (max-width: 480px) {
+  .envelope-wrapper {
+    width: 280px;
+    height: 190px;
+  }
+  .flap {
+    border-left-width: 140px;
+    border-right-width: 140px;
+    border-top-width: 95px;
+  }
+  .pocket {
+    border-left-width: 140px;
+    border-right-width: 140px;
+    border-bottom-width: 95px;
+    border-top-width: 95px;
+  }
+  .letter {
+    width: 250px;
+    height: 155px;
+    left: 15px;
+  }
+  .title {
+    font-size: 1.8rem;
+  }
+}

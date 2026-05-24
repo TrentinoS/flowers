@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="A magical interactive blooming flower garden, created with love.">
+  <link rel="shortcut icon" href="images/gift.png" type="image/x-icon">
+  
+  <!-- Modern Premium Typography -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600&family=Playfair+Display:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+  
+  <link rel="stylesheet" href="css/index.css">
+  <title>A Special Gift For You</title>
+</head>
+<body>
+  <!-- Ambient Night Background with twinkling stars -->
+  <div class="night-sky" id="nightSky"></div>
+
+  <main class="container">
+    <header class="header">
+      <h1 class="title" id="mainTitle"></h1>
+    </header>
+
+    <!-- Animated Interactive Envelope -->
+    <div class="envelope-wrapper" id="envelopeWrapper">
+      <div class="envelope" id="envelope">
+        <div class="flap"></div>
+        <div class="pocket"></div>
+        <div class="letter" id="letter">
+          <div class="letter-text">
+            <h2>For Mansa</h2>
+            <p>If every thought of you was a flower, this garden would stretch beyond the stars. I made this small digital sanctuary for you as a reminder that my love for you is alive, glowing, and growing deeper with every beat of my heart.</p>
+            <p class="sparkle-hint">Click below to uncover the magic...</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Interactive Call to Action -->
+    <div class="action-container">
+      <button class="btn" id="openBtn">
+        <svg height="24" width="24" fill="currentColor" viewBox="0 0 24 24" class="sparkle-icon">
+          <path d="M10,21.236,6.755,14.745.264,11.5,6.755,8.255,10,1.764l3.245,6.491L19.736,11.5l-6.491,3.245ZM18,21l1.5,3L21,21l3-1.5L21,18l-1.5-3L18,18l-3,1.5ZM19.333,4.667,20.5,7l1.167-2.333L24,3.5,21.667,2.333,20.5,0,19.333,2.333,17,3.5Z"></path>
+        </svg>
+        <span class="btn-text">Open the Envelope</span>
+      </button>
+    </div>
+  </main>
+
+  <script src="js/index.js"></script>
+</body>
+</html>
